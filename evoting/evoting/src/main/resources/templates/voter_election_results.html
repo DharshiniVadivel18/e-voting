@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Election Results</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="#">E-Voting System</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="/voter/dashboard">Dashboard</a>
+            <a class="nav-link" href="/voter/results">Back to Results</a>
+            <a class="btn btn-outline-light btn-sm ms-2" href="/logout">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4" th:text="'Results: ' + ${election.title}"></h2>
+    <p class="lead text-center" th:text="'Total Votes: ' + ${totalVotes}"></p>
+
+    <div class="row">
+        <div th:each="party : ${parties}" class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${party.name}"></h5>
+                    <p class="card-text" th:if="${party.symbol}"><strong>Symbol:</strong> <span th:text="${party.symbol}"></span></p>
+                    <p class="card-text" th:if="${party.leader}"><strong>Leader:</strong> <span th:text="${party.leader}"></span></p>
+
+                    <div class="mt-3">
+                        <strong>Votes:</strong> <span th:text="${party.voteCount}"></span>
+                        <div class="progress mt-2">
+                            <div class="progress-bar"
+                                 th:classappend="${party.voteCount == #lists.max(parties.![voteCount]) ? 'bg-success' : 'bg-info'}"
+                                 th:style="'width: ' + (${totalVotes} > 0 ? (${party.voteCount} / ${totalVotes} * 100) : 0) + '%;'"
+                                 th:text="(${totalVotes} > 0 ? (${party.voteCount} / ${totalVotes} * 100) : 0) + '%'">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div th:if="${party.voteCount == #lists.max(parties.![voteCount]) && party.voteCount > 0}"
+                         class="mt-2">
+                        <span class="badge bg-success">WINNER</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${parties.empty}" class="alert alert-warning text-center">
+        <h4>No results available for this election</h4>
+        <p>No parties participated or votes were cast.</p>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="/voter/results" class="btn btn-secondary">Back to Results</a>
+    </div>
+</div>
+</body>
+</html>

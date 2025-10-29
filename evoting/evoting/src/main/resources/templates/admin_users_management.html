@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Manage Users</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body class="p-4">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="#">E-Voting System</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="/admin/dashboard">Dashboard</a>
+            <a class="btn btn-outline-light btn-sm ms-2" href="/logout">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <h2 class="text-center mb-3">User Management</h2>
+
+    <a href="/admin/users/showNewUserForm" class="btn btn-primary mb-3">Add New User</a>
+    <a href="/admin/dashboard" class="btn btn-secondary mb-3">Back to Dashboard</a>
+
+    <table class="table table-bordered">
+        <thead class="table-light">
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Aadhar Number</th>
+            <th>Mobile</th>
+            <th>Voter ID</th>
+            <th>Role</th>
+            <th>Verified</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${listUsers}">
+            <td th:text="${user.id}"></td>
+            <td th:text="${user.username}"></td>
+            <td th:text="${user.fullName}"></td>
+            <td th:text="${user.email}"></td>
+            <td th:text="${user.aadharNumber}"></td>
+            <td th:text="${user.mobileNumber}"></td>
+            <td th:text="${user.voterId}"></td>
+            <td th:text="${user.role}"></td>
+            <td>
+                <span th:if="${user.verified}" class="badge bg-success">Yes</span>
+                <span th:unless="${user.verified}" class="badge bg-warning">No</span>
+            </td>
+            <td>
+                <a th:href="@{/admin/users/showFormForUpdateUser/{id}(id=${user.id})}" class="btn btn-warning btn-sm">Edit</a>
+                <a th:href="@{/admin/users/deleteUser/{id}(id=${user.id})}" class="btn btn-danger btn-sm">Delete</a>
+                <a th:if="${!user.verified}" th:href="@{/admin/users/verify/{id}(id=${user.id})}" class="btn btn-success btn-sm">Verify</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

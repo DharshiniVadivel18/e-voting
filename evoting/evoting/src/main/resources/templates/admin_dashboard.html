@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="#">E-Voting System</a>
+        <div class="navbar-nav ms-auto">
+            <span class="navbar-text me-3">Welcome, Admin!</span>
+            <a class="btn btn-outline-light btn-sm" href="/logout">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Admin Dashboard</h2>
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Manage Elections</h5>
+                    <p class="card-text">Create and manage elections</p>
+                    <a href="/admin/elections" class="btn btn-primary">Go to Elections</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Manage Parties</h5>
+                    <p class="card-text">Add and manage political parties</p>
+                    <a href="/admin/parties/list" class="btn btn-primary">Go to Parties</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Manage Users</h5>
+                    <p class="card-text">Manage voters and verify accounts</p>
+                    <a href="/admin/users" class="btn btn-primary">Go to Users</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="mt-5">All Elections</h3>
+    <table class="table table-bordered">
+        <thead class="table-light">
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="election : ${listElections}">
+            <td th:text="${election.id}"></td>
+            <td th:text="${election.title}"></td>
+            <td th:text="${election.description}"></td>
+            <td th:text="${election.startTime}"></td>
+            <td th:text="${election.endTime}"></td>
+            <td th:text="${election.status}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Election Results</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body class="p-4">
+<div class="container">
+    <h2 class="text-center mb-4" th:text="'Results: ' + ${election.title}"></h2>
+    <p class="lead text-center" th:text="'Total Votes: ' + ${totalVotes}"></p>
+
+    <div class="row">
+        <div th:each="candidate : ${candidates}" class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${candidate.name}"></h5>
+                    <p class="card-text" th:text="${candidate.party}"></p>
+                    <div class="progress mb-2">
+                        <div class="progress-bar"
+                             th:style="'width: ' + (${totalVotes} > 0 ?
+                                 (${candidate.voteCount} / ${totalVotes} * 100) : 0) + '%;'"
+                             th:text="${candidate.voteCount} + ' votes'">
+                        </div>
+                    </div>
+                    <p class="card-text"
+                       th:text="'Percentage: ' + (${totalVotes} > 0 ?
+                           (${candidate.voteCount} / ${totalVotes} * 100) : 0) + '%'">
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="/" class="btn btn-primary">Back to Home</a>
+    </div>
+</div>
+</body>
+</html>

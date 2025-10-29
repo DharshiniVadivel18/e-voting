@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Vote for Party</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="#">E-Voting System</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="/voter/dashboard">Dashboard</a>
+            <a class="nav-link" href="/voter/vote">Back to Elections</a>
+            <a class="btn btn-outline-light btn-sm ms-2" href="/logout">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4" th:text="'Vote in: ' + ${election.title}"></h2>
+    <p class="lead text-center" th:text="${election.description}"></p>
+
+    <div class="row">
+        <div th:each="party : ${parties}" class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${party.name}"></h5>
+                    <p class="card-text" th:if="${party.symbol}"><strong>Symbol:</strong> <span th:text="${party.symbol}"></span></p>
+                    <p class="card-text" th:if="${party.leader}"><strong>Leader:</strong> <span th:text="${party.leader}"></span></p>
+                    <p class="card-text" th:if="${party.manifesto}"><strong>Manifesto:</strong> <span th:text="${party.manifesto}"></span></p>
+                </div>
+                <div class="card-footer">
+                    <form th:action="@{/voter/castVote}" method="post">
+                        <input type="hidden" name="electionId" th:value="${election.id}">
+                        <input type="hidden" name="partyId" th:value="${party.id}">
+                        <button type="submit" class="btn btn-success w-100">Vote for this Party</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${parties.empty}" class="alert alert-warning text-center">
+        <h4>No parties available for this election</h4>
+        <p>Please contact the election administrator.</p>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="/voter/vote" class="btn btn-secondary">Back to Elections</a>
+    </div>
+</div>
+</body>
+</html>

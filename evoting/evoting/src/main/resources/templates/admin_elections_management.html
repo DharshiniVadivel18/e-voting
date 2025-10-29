@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Elections Management</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="#">E-Voting System</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="/admin/dashboard">Dashboard</a>
+            <a class="btn btn-outline-light btn-sm ms-2" href="/logout">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Elections Management</h2>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Manage Elections</h5>
+                    <p class="card-text">Create and manage election details</p>
+                    <a href="/admin/elections/list" class="btn btn-primary">Manage Elections</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Manage Parties</h5>
+                    <p class="card-text">Add parties to elections</p>
+                    <a href="/admin/parties/list" class="btn btn-primary">Manage Parties</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
